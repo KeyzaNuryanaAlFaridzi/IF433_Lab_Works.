@@ -10,4 +10,12 @@ class WalletRepository<T> {
     fun getAll(): List<T> {
         return items.toList()
     }
+
+    fun <R : Any> filterBy(predicate: (T) -> Boolean): List<T> {
+        return items.filter(predicate)
+    }
+
+    fun findByName(name: String, selector: (T) -> String): List<T> {
+        return items.filter { selector(it).equals(name, ignoreCase = true) }
+    }
 }
