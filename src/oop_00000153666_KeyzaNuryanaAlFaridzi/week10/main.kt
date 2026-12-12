@@ -21,4 +21,3 @@ fun main() {
     println("Total: ${math.sum()}")
     println("Terbesar: ${getMax(45, 90)}")
 }
-}
