@@ -18,4 +18,14 @@ fun main() {
     val txRepo = WalletRepository<Transaction>()
     txRepo.add(Transaction("TX-001", 250.0))
     txRepo.add(Transaction("TX-002", 1200.5))
+
+    println("\n=== VERIFIKASI REPOSITORY ===")
+    val btcFound = coinRepo.findByName("BTC") { it.name }
+    println("Hasil cari BTC: $btcFound")
+
+    println("\n=== DAFTAR TRANSAKSI ===")
+    txRepo.getAll().forEach { tx ->
+        println("ID: ${tx.id} | Jumlah: ${tx.amount}")
+    }
+}
 }
